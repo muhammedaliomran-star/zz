@@ -1,0 +1,6 @@
+{
+  "name": "سِجلّي",
+  "description": "برنامج إدارة مبيعات وأقساط وفواتير ومخزون لمحلات التجزئة والتجار",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
