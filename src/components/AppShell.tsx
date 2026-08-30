@@ -12,7 +12,7 @@ import { applyTheme } from "@/lib/theme";
 import { useEffect } from "react";
 
 const nav = [
-  { to: "/owner", label: "شاشة المالك", icon: Crown, ownerSpecial: true as const },
+  { to: "/owner", label: "تطبيق المالك (سِجلّي Boss)", icon: Crown, ownerSpecial: true as const },
   { to: "/", label: "لوحة التحكم", icon: LayoutGrid },
   { to: "/daily", label: "اليومية", icon: CalendarDays },
   { to: "/customers", label: "العملاء", icon: Users },
@@ -63,17 +63,50 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       <aside className="sticky top-0 hidden h-screen w-[17.5rem] shrink-0 flex-col gap-8 p-4 md:flex">
         <div className="glass flex h-full min-h-0 flex-col gap-6 overflow-hidden rounded-[1.75rem] p-5">
-        <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary/10 ring-1 ring-primary/20">
-            <img src={logoMark} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
-          </span>
-          <div>
-            <div className="text-display text-2xl font-bold leading-none text-foreground">سِجلّي</div>
-            <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/85">Segilly</div>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary/10 ring-1 ring-primary/20">
+              <img src={logoMark} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+            </span>
+            <div>
+              <div className="text-display text-2xl font-bold leading-none text-foreground">سِجلّي</div>
+              <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/85">Segilly</div>
+            </div>
           </div>
         </div>
+
+        {/* Pinned Executive Launcher: Owner Companion App */}
+        <Link
+          to="/owner"
+          className={cn(
+            "group relative flex items-center justify-between gap-3 rounded-2xl p-3 border transition-all duration-300",
+            location.pathname.startsWith("/owner")
+              ? "bg-amber-500/15 border-amber-500/40 text-amber-300 shadow-sm"
+              : "bg-card/70 border-border/80 text-foreground hover:bg-card hover:border-amber-500/30"
+          )}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className={cn(
+              "grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors",
+              location.pathname.startsWith("/owner")
+                ? "bg-amber-500 text-black font-bold shadow-sm"
+                : "bg-amber-500/10 text-amber-400 group-hover:bg-amber-500/20"
+            )}>
+              <Crown className="w-4 h-4" />
+            </div>
+            <div className="min-w-0 text-right">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-bold truncate">تطبيق المالك</span>
+                <span className="inline-block rounded-md bg-amber-500/20 px-1 py-0.2 text-[9px] font-extrabold text-amber-400">Boss</span>
+              </div>
+              <p className="text-[10px] text-muted-foreground truncate">لوحة الإدارة والقرارات</p>
+            </div>
+          </div>
+          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" title="جاهز للعمل" />
+        </Link>
+
         <nav className="stagger no-scrollbar -mx-1 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto px-1">
-          {nav.map((n) => {
+          {nav.filter(n => n.to !== "/owner").map((n) => {
             const active = n.to === "/" ? location.pathname === "/" : location.pathname.startsWith(n.to);
             const Icon = n.icon;
             const showBadge = n.alertKey && overdueCount > 0;

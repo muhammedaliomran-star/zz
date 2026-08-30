@@ -501,10 +501,10 @@ export function Dashboard() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/owner"
-              className="island-btn group bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 text-primary ring-1 ring-primary/40 hover:bg-primary/20 font-bold"
+              className="island-btn group bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/40 hover:bg-amber-500/25 font-bold"
             >
-              <span>شاشة المالك</span>
-              <span className="island-btn-icon">
+              <span>تطبيق المالك (سِجلّي Boss)</span>
+              <span className="island-btn-icon text-amber-400">
                 <Crown className="h-4 w-4" />
               </span>
             </Link>
